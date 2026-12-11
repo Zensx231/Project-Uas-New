@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <!-- Mengatur karakter agar mendukung huruf dan simbol bahasa Indonesia -->
+    <meta charset="UTF-8">
+
+    <!-- Membuat tampilan website menyesuaikan ukuran layar perangkat -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Judul halaman yang tampil pada tab browser -->
+    <title>Keranjang & Pemesanan | StepUp</title>
+
+    <!-- Menghubungkan Font Awesome untuk menampilkan ikon navigasi -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Menghubungkan Google Fonts untuk menggunakan font DM Sans dan Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Menghubungkan file CSS utama dan CSS untuk fitur tambahan -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="features.css">
+</head>
+
+<body>
+
+    <!-- HEADER: Bagian atas website yang berisi logo dan navigasi -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+
+            <!-- Logo StepUp yang mengarahkan pengguna ke halaman utama -->
+            <a class="brand" href="index.html">
+                <span class="brand-mark">S</span>
+                step<span>up.</span>
+            </a>
+
+            <!-- Tombol untuk membuka navigasi pada tampilan perangkat mobile -->
+            <button
+                class="menu-toggle"
+                aria-label="Buka navigasi"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <!-- MENU NAVIGASI: Menghubungkan pengguna ke halaman website lainnya -->
+            <nav class="main-nav">
+
+                <!-- Menu untuk kembali ke halaman beranda -->
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i> | Beranda
+                </a>
+
+                <!-- Menu untuk melihat seluruh katalog sepatu -->
+                <a href="produk.html">
+                    <i class="fa-solid fa-list"></i> | Katalog
+                </a>
+
+                <!-- Menu keranjang; class active menandakan halaman yang sedang dibuka -->
+                <!-- data-cart-count digunakan JavaScript untuk memperbarui jumlah produk -->
+                <a class="active" href="keranjang.html">
+                    <i class="fa-solid fa-cart-shopping"></i> |
+                    Keranjang
+                    <span class="cart-count" data-cart-count>0</span>
+                </a>
+
+                <!-- Menu untuk melihat produk yang telah ditambahkan ke favorit -->
+                <a href="favorit.html">
+                    Favorit | <i class="fa-solid fa-heart"></i>
+                </a>
+
+                <!-- Menu untuk membuka halaman akun pelanggan -->
+                <a href="akun.html">
+                    Akun | <i class="fa-solid fa-user"></i>
+                </a>
+
+            </nav>
+
+            <!-- Tombol pintasan untuk menuju halaman belanja -->
+            <a class="button button-dark nav-cta" href="produk.html">
+                <i class="fa-solid fa-shop"></i>
+                Belanja <span>↗</span>
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN: Berisi seluruh konten utama halaman keranjang -->
+    <main>
+
+        <!-- BANNER: Menampilkan judul dan deskripsi halaman keranjang -->
+        <section class="page-banner compact-banner">
+            <div class="container">
+
+                <p class="eyebrow">YOUR SHOPPING BAG</p>
+
+                <h1>
+                    Keranjang belanja<span>.</span>
+                </h1>
+
+                <p>
+                    Periksa pilihanmu sebelum membuat pesanan.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- BAGIAN KERANJANG: Menampilkan produk dan ringkasan pembayaran -->
+        <section class="section container cart-layout">
+
+            <!-- Daftar produk yang telah dimasukkan pengguna ke keranjang -->
+            <div class="cart-main">
+
+                <div class="cart-title-row">
+
+                    <div>
+                        <p class="eyebrow">RINGKASAN PILIHAN</p>
+                        <h2>Produk pilihanmu</h2>
+                    </div>
+
+                    <!-- Tautan untuk kembali ke katalog dan menambah produk -->
+                    <a class="text-link" href="produk.html">
+                        ＋ Tambah produk
+                    </a>
+
+                </div>
+
+                <!-- Tempat JavaScript menampilkan daftar produk dalam keranjang -->
+                <div id="cart-items" class="cart-items"></div>
+
+                <!-- Pesan yang ditampilkan ketika keranjang belum memiliki produk -->
+                <div class="empty-cart hidden" id="empty-cart">
+
+                    <div class="empty-icon">🛍️</div>
+
+                    <h3>Keranjangmu masih kosong</h3>
+
+                    <p>
+                        Yuk, temukan sepatu yang cocok untukmu.
+                    </p>
+
+                    <a class="button button-dark" href="produk.html">
+                        Mulai belanja <span>↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ORDER SUMMARY: Menampilkan perhitungan total pembayaran -->
+            <aside class="order-card" id="order-card">
+
+                <p class="eyebrow">ORDER SUMMARY</p>
+
+                <h2>Ringkasan pesanan</h2>
+
+                <!-- Jumlah produk yang dimasukkan ke keranjang -->
+                <div class="summary-line">
+                    <span>Jumlah produk</span>
+                    <strong id="summary-qty">0 item</strong>
+                </div>
+
+                <!-- Total harga produk sebelum ongkos kirim dan diskon -->
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <strong id="summary-subtotal">Rp0</strong>
+                </div>
+
+                <!-- Biaya pengiriman yang digunakan dalam simulasi -->
+                <div class="summary-line">
+                    <span>Ongkos kirim</span>
+                    <strong id="summary-shipping">Rp15.000</strong>
+                </div>
+
+
+                <!-- VOUCHER: Input untuk memasukkan kode diskon -->
+                <div class="voucher-box">
+
+                    <label for="voucher-code">
+                        Kode voucher
+                    </label>
+
+                    <div>
+
+                        <!-- Pengguna memasukkan kode voucher melalui input ini -->
+                        <input
+                            id="voucher-code"
+                            type="text"
+                            placeholder="Contoh: STEPUP10">
+
+                        <!-- Tombol untuk memproses kode voucher -->
+                        <button
+                            type="button"
+                            id="apply-voucher"
+                            class="button button-dark">
+                            Pakai
+                        </button>
+
+                    </div>
+
+                    <!-- Tempat menampilkan informasi atau status penggunaan voucher -->
+                    <small id="voucher-message">
+                        Gunakan STEPUP10 untuk diskon 10% (simulasi).
+                    </small>
+
+                </div>
+
+
+                <!-- Menampilkan jumlah potongan harga dari voucher -->
+                <div class="summary-line">
+                    <span>Diskon</span>
+                    <strong id="summary-discount">Rp0</strong>
+                </div>
+
+                <!-- Menampilkan total akhir yang harus dibayar pengguna -->
+                <div class="summary-total">
+                    <span>Total pembayaran</span>
+                    <strong id="summary-total">Rp0</strong>
+                </div>
+
+                <p class="summary-note">
+                    Ongkos kirim simulasi sebesar Rp15.000 untuk setiap pesanan.
+                </p>
+
+                <!-- Tombol untuk melanjutkan ke formulir checkout -->
+                <button
+                    class="button button-dark button-full"
+                    id="checkout-button"
+                    type="button">
+                    Lanjut pemesanan <span>↗</span>
+                </button>
+
+            </aside>
+
+        </section>
+
+
+        <!-- CHECKOUT: Formulir untuk mengisi data pelanggan dan pengiriman -->
+        <section
+            class="section container checkout-section hidden"
+            id="checkout-section">
+
+            <div class="checkout-heading">
+
+                <p class="eyebrow">ALMOST THERE</p>
+
+                <h2>
+                    Lengkapi data pemesanan<span>.</span>
+                </h2>
+
+                <p>
+                    Isi informasi berikut untuk menyelesaikan pesanan.
+                </p>
+
+            </div>
+
+
+            <!-- Form menggunakan novalidate karena validasi ditangani oleh JavaScript -->
+            <form
+                id="checkout-form"
+                class="checkout-form"
+                novalidate>
+
+                <div class="form-grid">
+
+                    <!-- Input nama penerima pesanan -->
+                    <label>
+                        Nama lengkap
+
+                        <input
+                            type="text"
+                            id="customer-name"
+                            placeholder="Nama penerima"
+                            required
+                            minlength="3">
+
+                        <!-- Menampilkan pesan kesalahan jika nama tidak valid -->
+                        <small class="field-error" id="name-error"></small>
+                    </label>
+
+
+                    <!-- Input alamat email pelanggan -->
+                    <label>
+                        Email
+
+                        <input
+                            type="email"
+                            id="customer-email"
+                            placeholder="nama@email.com"
+                            required>
+
+                        <!-- Menampilkan pesan kesalahan email -->
+                        <small class="field-error" id="email-error"></small>
+                    </label>
+
+
+                    <!-- Input nomor telepon pelanggan -->
+                    <label>
+                        Nomor telepon
+
+                        <input
+                            type="tel"
+                            id="customer-phone"
+                            placeholder="08xxxxxxxxxx"
+                            required>
+
+                        <!-- Menampilkan pesan kesalahan nomor telepon -->
+                        <small class="field-error" id="phone-error"></small>
+                    </label>
+
+
+                    <!-- Input alamat lengkap untuk pengiriman produk -->
+                    <label class="full-field">
+                        Alamat pengiriman
+
+                        <textarea
+                            id="customer-address"
+                            rows="3"
+                            placeholder="Nama jalan, nomor rumah, kecamatan, kota..."
+                            required
+                            minlength="10"></textarea>
+
+                        <!-- Menampilkan pesan kesalahan alamat -->
+                        <small class="field-error" id="address-error"></small>
+                    </label>
+
+
+                    <!-- Pilihan metode pembayaran yang tersedia dalam simulasi -->
+                    <label>
+                        Metode pembayaran
+
+                        <select id="payment-method" required>
+
+                            <option value="">Pilih metode</option>
+
+                            <option value="Transfer bank (simulasi)">
+                                Transfer bank (simulasi)
+                            </option>
+
+                            <option value="COD (simulasi)">
+                                COD (simulasi)
+                            </option>
+
+                        </select>
+
+                        <!-- Menampilkan pesan kesalahan metode pembayaran -->
+                        <small class="field-error" id="payment-error"></small>
+                    </label>
+
+                </div>
+
+
+                <!-- Tombol untuk mengirim data dan membuat pesanan -->
+                <div class="form-actions">
+
+                    <button class="button button-dark" type="submit">
+                        Buat pesanan <span>↗</span>
+                    </button>
+
+                    <p class="muted">
+                        * Ini merupakan simulasi pemesanan untuk keperluan proyek.
+                    </p>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- SUCCESS: Bagian yang ditampilkan setelah pesanan berhasil dibuat -->
+        <section
+            class="section container success-section hidden"
+            id="success-section"
+            aria-live="polite">
+
+            <!-- Tanda centang sebagai indikator pesanan berhasil -->
+            <div class="success-mark">✓</div>
+
+            <p class="eyebrow">ORDER RECEIVED</p>
+
+            <h2>Pesanan berhasil dibuat!</h2>
+
+            <p>
+                Terima kasih telah berbelanja di StepUp.
+                Berikut ringkasan pesananmu.
+            </p>
+
+            <!-- Tempat JavaScript menampilkan bukti atau ringkasan pesanan -->
+            <div class="receipt-card" id="receipt-content"></div>
+
+            <!-- Tombol untuk kembali berbelanja -->
+            <a class="button button-dark" href="produk.html">
+                Belanja lagi <span>↗</span>
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER: Bagian bawah website berisi identitas dan informasi proyek -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+
+            <!-- Logo pada bagian footer -->
+            <a class="brand brand-light" href="index.html">
+                <span class="brand-mark">S</span>
+                step<span>up.</span>
+            </a>
+
+            <p>
+                Temani setiap langkah dengan pilihan terbaik.
+            </p>
+
+            <small>
+                © 2026 StepUp Digital Shoe Store. Project pembelajaran.
+            </small>
+
+        </div>
+    </footer>
+
+
+    <!-- TOAST: Tempat menampilkan notifikasi dari JavaScript -->
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite">
+    </div>
+
+
+    <!-- JAVASCRIPT: Menghubungkan library jQuery dan file logika website -->
+
+    <!-- jQuery digunakan untuk membantu manipulasi elemen HTML -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Data produk yang digunakan oleh website -->
+    <script src="data.js"></script>
+
+    <!-- Fungsi utama seperti keranjang dan pengelolaan produk -->
+    <script src="app.js"></script>
+
+    <!-- Logika khusus halaman keranjang dan checkout -->
+    <script src="keranjang.js"></script>
+
+    <!-- Fitur tambahan seperti akun, favorit, dan fungsi pendukung lainnya -->
+    <script src="features.js"></script>
+
+</body>
+</html>

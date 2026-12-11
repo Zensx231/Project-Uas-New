@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <!-- Mengatur karakter dan responsivitas halaman -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Judul halaman favorit -->
+    <title>Produk Favorit | StepUp</title>
+
+    <!-- Menghubungkan Font Awesome untuk ikon -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Menghubungkan Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Menghubungkan file CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="features.css">
+</head>
+
+<body>
+
+    <!-- HEADER: Bagian atas website -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+
+            <!-- Logo StepUp -->
+            <a class="brand" href="index.html">
+                <span class="brand-mark">S</span>
+                step<span>up.</span>
+            </a>
+
+            <!-- Tombol navigasi untuk tampilan mobile -->
+            <button
+                class="menu-toggle"
+                aria-label="Buka navigasi"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <!-- MENU NAVIGASI -->
+            <nav class="main-nav">
+
+                <!-- Menu Beranda -->
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i> | Beranda
+                </a>
+
+                <!-- Menu Katalog -->
+                <a href="produk.html">
+                    <i class="fa-solid fa-list"></i> | Katalog
+                </a>
+
+                <!-- Menu Keranjang -->
+                <a href="keranjang.html">
+                    <i class="fa-solid fa-cart-shopping"></i> |
+                    Keranjang
+                    <span class="cart-count" data-cart-count>0</span>
+                </a>
+
+                <!-- Menu Favorit yang sedang aktif -->
+                <a class="active" href="favorit.html">
+                    Favorit | <i class="fa-solid fa-heart"></i>
+                </a>
+
+                <!-- Menu Akun -->
+                <a href="akun.html">
+                    Akun | <i class="fa-solid fa-user"></i>
+                </a>
+
+            </nav>
+
+            <!-- Tombol menuju katalog -->
+            <a class="button button-dark nav-cta" href="produk.html">
+                <i class="fa-solid fa-shop"></i>
+                Belanja <span>↗</span>
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN: Konten utama halaman favorit -->
+    <main>
+
+        <!-- BANNER: Judul dan deskripsi halaman favorit -->
+        <section class="page-banner compact-banner">
+            <div class="container">
+
+                <p class="eyebrow">YOUR FAVORITES</p>
+
+                <h1>
+                    Produk favorit<span>.</span>
+                </h1>
+
+                <p>
+                    Kumpulan sepatu yang kamu simpan sebagai pilihan favorit.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- FAVORITES SECTION: Menampilkan produk yang disukai pengguna -->
+        <section class="section container">
+
+            <!-- Judul bagian daftar favorit -->
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">SAVED COLLECTION</p>
+                    <h2>Daftar favoritmu</h2>
+                    <p>
+                        Simpan produk yang menarik agar mudah ditemukan kembali.
+                    </p>
+                </div>
+
+                <!-- Tautan untuk kembali melihat katalog -->
+                <a class="text-link" href="produk.html">
+                    Jelajahi katalog ↗
+                </a>
+
+            </div>
+
+
+            <!--
+                Tempat JavaScript menampilkan kartu produk favorit.
+                Data produk diambil berdasarkan daftar favorit yang tersimpan.
+            -->
+            <div
+                class="product-grid"
+                id="favorite-products">
+            </div>
+
+
+            <!--
+                EMPTY STATE: Ditampilkan ketika belum ada produk favorit.
+                JavaScript mengatur kapan bagian ini ditampilkan atau disembunyikan.
+            -->
+            <div
+                class="empty-state hidden"
+                id="favorites-empty">
+
+                <div class="empty-icon">
+                    ♡
+                </div>
+
+                <h3>Belum ada produk favorit</h3>
+
+                <p>
+                    Kamu belum menyimpan produk apa pun ke daftar favorit.
+                </p>
+
+                <!-- Tombol untuk mencari produk yang ingin disimpan -->
+                <a class="button button-dark" href="produk.html">
+                    Cari produk <span>↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER: Informasi identitas website -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+
+            <!-- Logo StepUp pada footer -->
+            <a class="brand brand-light" href="index.html">
+                <span class="brand-mark">S</span>
+                step<span>up.</span>
+            </a>
+
+            <p>
+                Temani setiap langkah dengan pilihan terbaik.
+            </p>
+
+            <small>
+                © 2026 StepUp Digital Shoe Store. Project pembelajaran.
+            </small>
+
+        </div>
+    </footer>
+
+
+    <!-- TOAST: Tempat menampilkan notifikasi -->
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite">
+    </div>
+
+
+    <!-- JAVASCRIPT: Menghubungkan library dan file pengelola fitur -->
+
+    <!-- jQuery untuk membantu manipulasi elemen HTML -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Data produk -->
+    <script src="data.js"></script>
+
+    <!-- Fungsi utama website -->
+    <script src="app.js"></script>
+
+    <!-- Fungsi tambahan untuk favorit dan akun -->
+    <script src="features.js"></script>
+
+</body>
+</html>

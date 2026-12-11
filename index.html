@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <!-- Mengatur karakter agar mendukung huruf dan simbol Bahasa Indonesia -->
+    <meta charset="UTF-8">
+
+    <!-- Mengatur tampilan agar responsif di berbagai ukuran layar -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Deskripsi singkat website untuk informasi mesin pencari -->
+    <meta name="description" content="StepUp - Toko sepatu online untuk setiap langkah.">
+
+    <!-- Judul website yang ditampilkan pada tab browser -->
+    <title>StepUp | Digital Shoe Store</title>
+
+    <!-- Menghubungkan Font Awesome untuk menggunakan ikon pada website -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Menghubungkan Google Fonts sebagai jenis huruf website -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Menggunakan font DM Sans dan Outfit untuk tampilan teks -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Menghubungkan file CSS utama -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Menghubungkan CSS tambahan untuk fitur website -->
+    <link rel="stylesheet" href="features.css">
+</head>
+
+<body>
+
+    <!-- HEADER DAN NAVIGASI -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+
+            <!-- Logo website -->
+            <a class="brand" href="index.html">
+                <span class="brand-mark">S</span>
+                step<span>up.</span>
+            </a>
+
+            <!-- Tombol menu navigasi untuk tampilan mobile -->
+            <button class="menu-toggle" aria-label="Buka navigasi">
+                ☰
+            </button>
+
+            <!-- Menu navigasi antarhalaman -->
+            <nav class="main-nav">
+
+                <a class="active" href="index.html">
+                    <i class="fa-solid fa-house"></i> | Beranda
+                </a>
+
+                <a href="produk.html">
+                    <i class="fa-solid fa-list"></i> | Katalog
+                </a>
+
+                <a href="keranjang.html">
+                    <i class="fa-solid fa-cart-shopping"></i> |
+                    Keranjang
+                    <span class="cart-count" data-cart-count>0</span>
+                </a>
+
+                <a href="favorit.html">
+                    Favorit | <i class="fa-solid fa-heart"></i>
+                </a>
+
+                <a href="akun.html">
+                    Akun | <i class="fa-solid fa-user"></i>
+                </a>
+
+            </nav>
+
+            <!-- Tombol menuju katalog -->
+            <a class="button button-dark nav-cta" href="produk.html">
+                <i class="fa-solid fa-shop"></i>
+                Belanja <span>↗</span>
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- KONTEN UTAMA -->
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+            <div class="container hero-grid">
+
+                <!-- Konten teks utama -->
+                <div class="hero-copy">
+
+                    <p class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        STEP INTO YOUR STYLE
+                    </p>
+
+                    <h1>
+                        Temukan langkah<br>
+                        terbaik <span>versimu.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Sepatu pilihan untuk menemani setiap aktivitas.
+                        Temukan gaya, kenyamanan, dan kualitas dalam satu langkah.
+                    </p>
+
+                    <!-- Tombol navigasi pada hero -->
+                    <div class="hero-actions">
+
+                        <a class="button button-dark" href="produk.html">
+                            Jelajahi koleksi <span>↗</span>
+                        </a>
+
+                        <a class="text-link" href="#unggulan">
+                            Lihat produk unggulan <span>↓</span>
+                        </a>
+
+                    </div>
+
+                    <!-- Informasi pendukung -->
+                    <div class="hero-proof">
+
+                        <div class="avatar-stack">
+                            <span>👟</span>
+                            <span>✨</span>
+                            <span>🏃</span>
+                        </div>
+
+                        <div>
+                            <strong>Produk pilihan</strong>
+                            <small>Gaya untuk setiap langkah</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Gambar dan elemen dekoratif hero -->
+                <div class="hero-visual">
+
+                    <div class="hero-circle"></div>
+
+                    <div class="hero-tag tag-top">
+                        NEW COLLECTION <b>✦</b>
+                    </div>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85"
+                        alt="Sepatu sneakers merah koleksi StepUp"
+                        class="hero-shoe">
+
+                    <div class="hero-note">
+                        <span>01 / 04</span>
+                        <strong>
+                            Move with<br>
+                            confidence.
+                        </strong>
+                    </div>
+
+                    <div class="floating-sticker">
+                        FIND<br>
+                        YOUR<br>
+                        PACE
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- BENEFIT STRIP -->
+        <section class="benefit-strip">
+            <div class="container benefit-grid">
+
+                <div>
+                    <span>✦</span>
+                    <p>
+                        <strong>Koleksi pilihan</strong>
+                        <small>Model pilihan setiap saat</small>
+                    </p>
+                </div>
+
+                <div>
+                    <span>↗</span>
+                    <p>
+                        <strong>Belanja praktis</strong>
+                        <small>Pemesanan mudah dan cepat</small>
+                    </p>
+                </div>
+
+                <div>
+                    <span>♡</span>
+                    <p>
+                        <strong>Nyaman digunakan</strong>
+                        <small>Temukan sepatu favoritmu</small>
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- PRODUK UNGGULAN -->
+        <section class="section container" id="unggulan">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">PILIHAN UNTUKMU</p>
+                    <h2>Favorit minggu ini<span>.</span></h2>
+                </div>
+
+                <a class="text-link" href="produk.html">
+                    Lihat semua produk <span>↗</span>
+                </a>
+
+            </div>
+
+            <!-- Produk ditampilkan secara dinamis melalui home.js -->
+            <div class="product-grid" id="featured-products"></div>
+
+        </section>
+
+
+        <!-- PROMO SECTION -->
+        <section class="promo-section container">
+
+            <div class="promo-card">
+
+                <div>
+                    <p class="eyebrow">YOUR NEXT EVERYDAY FAVORITE</p>
+
+                    <h2>
+                        Gaya baru,<br>
+                        langkah baru.
+                    </h2>
+
+                    <p>
+                        Temukan sepatu yang cocok untuk cerita harianmu.
+                    </p>
+
+                    <a href="produk.html" class="button button-light">
+                        Temukan sekarang <span>↗</span>
+                    </a>
+                </div>
+
+                <div class="promo-art">
+
+                    <span class="promo-orbit"></span>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=800&q=85"
+                        alt="Sepatu sneakers putih">
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+
+            <a class="brand brand-light" href="index.html">
+                <span class="brand-mark">S</span>
+                step<span>up.</span>
+            </a>
+
+            <p>
+                Temani setiap langkah dengan pilihan terbaik.
+            </p>
+
+            <small>
+                © 2026 StepUp Digital Shoe Store. Project pembelajaran.
+            </small>
+
+        </div>
+    </footer>
+
+
+    <!-- TOAST NOTIFICATION -->
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite">
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <!-- Memuat library jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Memuat data produk -->
+    <script src="data.js"></script>
+
+    <!-- Memuat fungsi utama website -->
+    <script src="app.js"></script>
+
+    <!-- Memuat fungsi khusus halaman beranda -->
+    <script src="home.js"></script>
+
+    <!-- Memuat fitur tambahan website -->
+    <script src="features.js"></script>
+
+</body>
+</html>

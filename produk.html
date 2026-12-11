@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <!-- Mengatur karakter agar mendukung teks dan simbol bahasa Indonesia -->
+    <meta charset="UTF-8">
+
+    <!-- Membuat tampilan website responsif pada berbagai ukuran layar -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Judul halaman yang muncul pada tab browser -->
+    <title>Katalog Sepatu | StepUp</title>
+
+    <!-- Menghubungkan Font Awesome untuk menampilkan ikon -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Menghubungkan Google Fonts untuk font DM Sans dan Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Menghubungkan CSS utama dan CSS untuk fitur tambahan -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="features.css">
+</head>
+
+<body>
+
+    <!-- HEADER: Bagian atas website yang berisi logo dan menu navigasi -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+
+            <!-- Logo StepUp yang mengarahkan pengguna ke halaman utama -->
+            <a class="brand" href="index.html">
+                <span class="brand-mark">S</span>
+                step<span>up.</span>
+            </a>
+
+            <!-- Tombol untuk membuka menu navigasi pada perangkat mobile -->
+            <button
+                class="menu-toggle"
+                aria-label="Buka navigasi"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <!-- MENU NAVIGASI: Menghubungkan halaman-halaman website -->
+            <nav class="main-nav">
+
+                <!-- Menu menuju halaman beranda -->
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i> | Beranda
+                </a>
+
+                <!-- Menu katalog yang sedang aktif -->
+                <a class="active" href="produk.html">
+                    <i class="fa-solid fa-list"></i> | Katalog
+                </a>
+
+                <!-- Menu menuju halaman keranjang -->
+                <!-- data-cart-count digunakan untuk menampilkan jumlah produk di keranjang -->
+                <a href="keranjang.html">
+                    <i class="fa-solid fa-cart-shopping"></i> |
+                    Keranjang
+                    <span class="cart-count" data-cart-count>0</span>
+                </a>
+
+                <!-- Menu menuju halaman produk favorit -->
+                <a href="favorit.html">
+                    Favorit | <i class="fa-solid fa-heart"></i>
+                </a>
+
+                <!-- Menu menuju halaman akun pelanggan -->
+                <a href="akun.html">
+                    Akun | <i class="fa-solid fa-user"></i>
+                </a>
+
+            </nav>
+
+            <!-- Tombol pintasan untuk menuju katalog produk -->
+            <a class="button button-dark nav-cta" href="produk.html">
+                <i class="fa-solid fa-shop"></i>
+                Belanja <span>↗</span>
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN: Berisi konten utama halaman katalog -->
+    <main>
+
+        <!-- BANNER: Menampilkan judul dan deskripsi halaman katalog -->
+        <section class="page-banner">
+            <div class="container">
+
+                <p class="eyebrow">THE STEPUP COLLECTION</p>
+
+                <h1>
+                    Temukan pasangan<br>
+                    langkahmu<span>.</span>
+                </h1>
+
+                <p>
+                    Pilihan sepatu untuk gaya dan aktivitas yang berbeda.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- KATALOG: Bagian untuk mencari, menyaring, dan melihat produk -->
+        <section class="section container catalog-section">
+
+            <!-- TOOLBAR: Berisi judul katalog dan seluruh kontrol produk -->
+            <div class="catalog-toolbar">
+
+                <!-- Informasi judul dan jumlah produk yang ditampilkan -->
+                <div>
+                    <p class="eyebrow">KATALOG PRODUK</p>
+
+                    <h2>Semua koleksi</h2>
+
+                    <!-- Jumlah hasil pencarian diperbarui melalui JavaScript -->
+                    <p class="muted" id="product-result-count">
+                        Menampilkan produk
+                    </p>
+                </div>
+
+
+                <!-- KONTROL KATALOG: Berisi pencarian dan pilihan filter -->
+                <div class="catalog-controls">
+
+                    <!-- PENCARIAN: Memungkinkan pengguna mencari nama atau merek sepatu -->
+                    <label class="search-box">
+
+                        <span>⌕</span>
+
+                        <input
+                            type="search"
+                            id="search-input"
+                            placeholder="Cari nama atau merek..."
+                            aria-label="Cari produk">
+
+                    </label>
+
+
+                    <!-- FILTER KATEGORI: Menyaring produk berdasarkan jenis sepatu -->
+                    <label class="select-wrap">
+
+                        <span class="sr-only">
+                            Filter kategori
+                        </span>
+
+                        <select id="category-filter">
+
+                            <option value="Semua">
+                                Semua kategori
+                            </option>
+
+                            <option value="Sneakers">
+                                Sneakers
+                            </option>
+
+                            <option value="Running">
+                                Running
+                            </option>
+
+                            <option value="Casual">
+                                Casual
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <!-- FILTER UKURAN: Menampilkan produk berdasarkan ukuran sepatu -->
+                    <label class="select-wrap">
+
+                        <span class="sr-only">
+                            Filter ukuran
+                        </span>
+
+                        <select id="size-filter">
+
+                            <option value="Semua">
+                                Semua ukuran
+                            </option>
+
+                            <option>38</option>
+                            <option>39</option>
+                            <option>40</option>
+                            <option>41</option>
+                            <option>42</option>
+                            <option>43</option>
+                            <option>44</option>
+
+                        </select>
+
+                    </label>
+
+
+                    <!-- FILTER HARGA: Membatasi produk berdasarkan harga maksimum -->
+                    <label class="select-wrap">
+
+                        <span class="sr-only">
+                            Filter harga
+                        </span>
+
+                        <select id="price-filter">
+
+                            <option value="all">
+                                Semua harga
+                            </option>
+
+                            <option value="300000">
+                                Di bawah Rp300 ribu
+                            </option>
+
+                            <option value="400000">
+                                Di bawah Rp400 ribu
+                            </option>
+
+                            <option value="500000">
+                                Di bawah Rp500 ribu
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <!-- SORTING: Mengatur urutan tampilan produk -->
+                    <label class="select-wrap">
+
+                        <span class="sr-only">
+                            Urutkan produk
+                        </span>
+
+                        <select id="sort-filter">
+
+                            <!-- Urutan produk berdasarkan rekomendasi awal -->
+                            <option value="default">
+                                Urutkan: Rekomendasi
+                            </option>
+
+                            <!-- Mengurutkan produk dari harga terendah -->
+                            <option value="low">
+                                Harga terendah
+                            </option>
+
+                            <!-- Mengurutkan produk dari harga tertinggi -->
+                            <option value="high">
+                                Harga tertinggi
+                            </option>
+
+                            <!-- Mengurutkan produk berdasarkan nama A sampai Z -->
+                            <option value="name">
+                                Nama A-Z
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT GRID: Tempat JavaScript menampilkan kartu-kartu produk -->
+            <div
+                class="product-grid"
+                id="catalog-products">
+            </div>
+
+
+            <!-- EMPTY STATE: Ditampilkan jika pencarian atau filter tidak menemukan produk -->
+            <div
+                class="empty-state hidden"
+                id="no-products">
+
+                <span>⌕</span>
+
+                <h3>Produk tidak ditemukan</h3>
+
+                <p>
+                    Coba kata kunci atau kategori yang berbeda.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER: Bagian bawah website yang berisi identitas StepUp -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+
+            <!-- Logo StepUp pada bagian footer -->
+            <a class="brand brand-light" href="index.html">
+                <span class="brand-mark">S</span>
+                step<span>up.</span>
+            </a>
+
+            <p>
+                Temani setiap langkah dengan pilihan terbaik.
+            </p>
+
+            <small>
+                © 2026 StepUp Digital Shoe Store. Project pembelajaran.
+            </small>
+
+        </div>
+    </footer>
+
+
+    <!-- TOAST: Tempat menampilkan notifikasi seperti pesan berhasil atau gagal -->
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite">
+    </div>
+
+
+    <!-- JAVASCRIPT: Menghubungkan library dan file pengelola fitur website -->
+
+    <!-- jQuery digunakan untuk membantu manipulasi elemen HTML -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Menyimpan data produk yang digunakan pada katalog -->
+    <script src="data.js"></script>
+
+    <!-- Berisi fungsi utama untuk pengelolaan produk dan keranjang -->
+    <script src="app.js"></script>
+
+    <!-- Berisi fungsi khusus halaman katalog seperti pencarian dan filter -->
+    <script src="produk.js"></script>
+
+    <!-- Berisi fitur tambahan seperti favorit dan fungsi pendukung lainnya -->
+    <script src="features.js"></script>
+
+</body>
+</html>

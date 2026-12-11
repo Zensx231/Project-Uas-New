@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <!-- Mengatur karakter agar mendukung berbagai huruf dan simbol -->
+    <meta charset="UTF-8">
+
+    <!-- Mengatur tampilan agar responsif pada desktop dan perangkat mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Judul halaman yang ditampilkan pada tab browser -->
+    <title>Akun & Riwayat Pembelian | StepUp</title>
+
+    <!-- Menghubungkan Font Awesome untuk menggunakan ikon -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Menghubungkan Google Fonts sebagai jenis huruf website -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Menggunakan font DM Sans dan Outfit untuk tampilan teks -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Menghubungkan CSS utama untuk mengatur desain website -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Menghubungkan CSS tambahan untuk fitur akun dan fitur lainnya -->
+    <link rel="stylesheet" href="features.css">
+</head>
+
+<body>
+
+    <!-- ==================================================
+         HEADER DAN NAVIGASI
+         Bagian atas website yang berisi logo dan menu navigasi.
+         ================================================== -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+
+            <!-- Logo StepUp yang mengarahkan pengguna ke halaman beranda -->
+            <a class="brand" href="index.html">
+                <span class="brand-mark">S</span>
+                step<span>up.</span>
+            </a>
+
+            <!-- Tombol untuk membuka menu navigasi pada tampilan mobile -->
+            <button class="menu-toggle" aria-label="Buka navigasi">
+                ☰
+            </button>
+
+            <!-- Menu navigasi untuk berpindah antarhalaman website -->
+            <nav class="main-nav">
+
+                <!-- Menu untuk membuka halaman beranda -->
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i> |
+                    Beranda
+                </a>
+
+                <!-- Menu untuk membuka katalog produk sepatu -->
+                <a href="produk.html">
+                    <i class="fa-solid fa-list"></i> |
+                    Katalog
+                </a>
+
+                <!-- Menu untuk membuka keranjang belanja -->
+                <a href="keranjang.html">
+                    <i class="fa-solid fa-cart-shopping"></i> |
+                    Keranjang
+
+                    <!-- Menampilkan jumlah produk dalam keranjang melalui JavaScript -->
+                    <span class="cart-count" data-cart-count>0</span>
+                </a>
+
+                <!-- Menu untuk melihat produk yang telah ditambahkan ke favorit -->
+                <a href="favorit.html">
+                    Favorit |
+                    <i class="fa-solid fa-heart"></i>
+                </a>
+
+                <!-- Menu Akun dengan class active karena sedang berada di akun.html -->
+                <a class="active" href="akun.html">
+                    Akun |
+                    <i class="fa-solid fa-user"></i>
+                </a>
+
+            </nav>
+
+            <!-- Tombol pintasan untuk menuju halaman katalog produk -->
+            <a class="button button-dark nav-cta" href="produk.html">
+                <i class="fa-solid fa-shop"></i>
+                Belanja
+                <span>↗</span>
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- ==================================================
+         KONTEN UTAMA
+         Menampung seluruh informasi pada halaman akun pelanggan.
+         ================================================== -->
+    <main>
+
+        <!-- ==================================================
+             PAGE BANNER
+             Menampilkan judul dan deskripsi halaman akun.
+             ================================================== -->
+        <section class="page-banner compact-banner">
+            <div class="container">
+
+                <!-- Label kecil sebagai identitas bagian halaman -->
+                <p class="eyebrow">YOUR ACCOUNT</p>
+
+                <!-- Judul utama halaman akun pelanggan -->
+                <h1>
+                    Akun pelanggan<span>.</span>
+                </h1>
+
+                <!-- Deskripsi singkat fungsi halaman akun -->
+                <p>
+                    Simpan informasi kontak dan lihat transaksi yang pernah dibuat.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- ==================================================
+             ACCOUNT LAYOUT
+             Mengatur tata letak dua bagian utama, yaitu informasi
+             profil pelanggan dan riwayat pembelian.
+             ================================================== -->
+        <section class="section container account-layout">
+
+            <!-- ==================================================
+                 INFORMASI PROFIL PELANGGAN
+                 Bagian untuk memasukkan dan menyimpan data pelanggan.
+                 ================================================== -->
+            <div class="feature-card">
+
+                <!-- Label bagian informasi profil -->
+                <p class="eyebrow">PROFILE INFORMATION</p>
+
+                <!-- Judul bagian informasi pelanggan -->
+                <h2>Informasi pelanggan</h2>
+
+
+                <!--
+                    PROFILE FORM:
+                    Formulir untuk memasukkan data pelanggan.
+                    Data diproses melalui JavaScript ketika pengguna
+                    menekan tombol Simpan profil.
+                -->
+                <form id="profile-form" class="feature-form">
+
+                    <!--
+                        Input nama lengkap pelanggan.
+                        Atribut required membuat kolom wajib diisi.
+                    -->
+                    <label>
+                        Nama lengkap
+                        <input
+                            id="profile-name"
+                            required
+                            placeholder="Nama pelanggan">
+                    </label>
+
+
+                    <!--
+                        Input alamat email pelanggan.
+                        type="email" membantu memeriksa format email.
+                        Atribut required membuat kolom wajib diisi.
+                    -->
+                    <label>
+                        Email
+                        <input
+                            id="profile-email"
+                            type="email"
+                            required
+                            placeholder="nama@email.com">
+                    </label>
+
+
+                    <!-- Input nomor telepon pelanggan -->
+                    <label>
+                        Nomor telepon
+                        <input
+                            id="profile-phone"
+                            type="tel"
+                            placeholder="08xxxxxxxxxx">
+                    </label>
+
+
+                    <!--
+                        Textarea untuk memasukkan alamat pengiriman.
+                        rows="3" menentukan tinggi awal area teks.
+                    -->
+                    <label>
+                        Alamat pengiriman
+                        <textarea
+                            id="profile-address"
+                            rows="3"
+                            placeholder="Alamat lengkap"></textarea>
+                    </label>
+
+
+                    <!--
+                        Tombol untuk mengirim formulir dan menyimpan
+                        informasi profil melalui JavaScript.
+                    -->
+                    <button class="button button-dark" type="submit">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Simpan profil
+                    </button>
+
+                </form>
+
+
+                <!-- Keterangan bahwa data profil disimpan secara lokal -->
+                <p class="small-note">
+                    Profil ini disimpan secara lokal pada browser
+                    untuk keperluan demonstrasi.
+                </p>
+
+            </div>
+
+
+            <!-- ==================================================
+                 RIWAYAT PEMBELIAN
+                 Bagian untuk menampilkan daftar transaksi pelanggan.
+                 ================================================== -->
+            <div>
+
+                <!-- Judul dan deskripsi bagian riwayat pembelian -->
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">ORDER HISTORY</p>
+
+                        <!-- Judul utama riwayat pembelian -->
+                        <h2>
+                            Riwayat pembelian<span>.</span>
+                        </h2>
+
+                        <!-- Informasi mengenai sumber data riwayat pembelian -->
+                        <p class="muted">
+                            Riwayat ditampilkan berdasarkan email pada profil.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!--
+                    CUSTOMER ORDERS:
+                    Elemen penampung daftar transaksi pelanggan.
+                    JavaScript pada features.js akan menampilkan
+                    riwayat pembelian berdasarkan email profil.
+                -->
+                <div
+                    id="customer-orders"
+                    class="feature-stack">
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==================================================
+         FOOTER
+         Bagian bawah website yang berisi identitas dan informasi.
+         ================================================== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+
+            <!-- Logo StepUp pada bagian footer -->
+            <a class="brand brand-light" href="index.html">
+                <span class="brand-mark">S</span>
+                step<span>up.</span>
+            </a>
+
+            <!-- Slogan singkat website -->
+            <p>
+                Temani setiap langkah dengan pilihan terbaik.
+            </p>
+
+            <!-- Informasi hak cipta dan keterangan proyek -->
+            <small>
+                © 2026 StepUp Digital Shoe Store. Project pembelajaran.
+            </small>
+
+        </div>
+    </footer>
+
+
+    <!-- ==================================================
+         TOAST NOTIFICATION
+         Elemen untuk menampilkan pesan notifikasi dari JavaScript,
+         misalnya ketika profil berhasil disimpan.
+         ================================================== -->
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite">
+    </div>
+
+
+    <!-- ==================================================
+         JAVASCRIPT
+         Menghubungkan library dan file JavaScript yang digunakan
+         untuk menjalankan fitur pada halaman akun.
+         ================================================== -->
+
+    <!-- Menghubungkan jQuery untuk membantu manipulasi elemen HTML -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Memuat data produk yang digunakan oleh website -->
+    <script src="data.js"></script>
+
+    <!-- Memuat fungsi utama website seperti keranjang dan notifikasi -->
+    <script src="app.js"></script>
+
+    <!-- Memuat fitur tambahan seperti profil dan riwayat pembelian -->
+    <script src="features.js"></script>
+
+</body>
+</html>
